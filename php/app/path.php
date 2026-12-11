@@ -272,7 +272,7 @@ function path_keep_chair(array $conversation, int $userId): void
         return;
     }
     if ($other > 0) {
-        notify($other, site_line('path_keep_notice', ['name' => display_name_of($userId)]), '/conversations/' . $id);
+        notify($other, note_about($userId, ' would like to keep this chair.', 'A chair can stay open a while longer.'), '/conversations/' . $id);
     }
     flash(site_text('path_room_kept_wait'));
 }

@@ -362,6 +362,21 @@ function save_reply(array $user, string $type, int $targetId, string $back, stri
         redirect($back);
     }
     log_activity((int) $user['id'], $activity);
+    $tables = ['story' => 'stories', 'campfire' => 'campfire_posts', 'waypoint' => 'waypoint_posts'];
+    $parent = one('SELECT user_id FROM ' . $tables[$type] . ' WHERE id = ?', [$targetId]);
+    if ($parent && (int) $parent['user_id'] !== (int) $user['id']) {
+        $with = [
+            'story' => ' replied around Out There.',
+            'waypoint' => ' replied in a waypoint discussion.',
+            'campfire' => ' replied around the Campfire.',
+        ][$type];
+        $plain = [
+            'story' => 'A reply is waiting around Out There.',
+            'waypoint' => 'A reply is waiting in a waypoint discussion.',
+            'campfire' => 'A reply is waiting around the Campfire.',
+        ][$type];
+        notify((int) $parent['user_id'], note_about((int) $user['id'], $with, $plain), $back);
+    }
     redirect($back);
 }
 

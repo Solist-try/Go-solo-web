@@ -826,7 +826,10 @@ function page_talk_start(array $params): void
         flash(site_text('msg_talk_unavailable'));
         redirect($back);
     }
-    notify((int) $subject['other'], site_line('talk_notice_request', ['name' => display_name_of((int) $me['id'])]), '/conversations/' . $id);
+    $requestLine = ($fields['type'] ?? '') === 'seed'
+        ? note_about((int) $me['id'], ' offered support for your Seed.', 'Support was offered for your Seed.')
+        : note_about((int) $me['id'], ' would like to start a conversation.', 'A new conversation request is waiting.');
+    notify((int) $subject['other'], $requestLine, '/conversations/' . $id);
     log_activity((int) $me['id'], 'Sent a private conversation request');
     flash(site_text('msg_talk_request'));
     redirect('/conversations/' . $id);
@@ -923,7 +926,7 @@ function page_talk_send(array $params): void
             if (function_exists('life_skill_parts_open')) {
                 life_skill_parts_open($conversation);
             }
-            notify((int) $conversation['opened_by'], site_line('talk_notice_open', ['name' => display_name_of($mine)]), $back);
+            notify((int) $conversation['opened_by'], note_about($mine, ' opened the conversation.', 'A conversation is open.'), $back);
             log_activity($mine, 'Accepted a private conversation');
             flash(site_text('msg_talk_accepted'));
         } else {
@@ -990,7 +993,7 @@ function page_talk_send(array $params): void
         redirect($back);
     }
     if ($other > 0) {
-        notify($other, site_line('talk_notice_note', ['name' => display_name_of($mine)]), $back);
+        notify($other, note_about($mine, ' wrote in a conversation.', 'You have a new conversation.'), $back);
     }
     redirect($back);
 }

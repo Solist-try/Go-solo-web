@@ -728,7 +728,7 @@ function show_garden(int $id, bool $self): void
 function note_rows(string $type, int $id): array
 {
     return q(
-        'SELECT n.body, n.created_at, p.display_name
+        'SELECT n.user_id, n.body, n.created_at, p.display_name
          FROM private_notes n
          LEFT JOIN profiles p ON p.user_id = n.user_id
          WHERE n.context_type = ? AND n.context_id = ?
@@ -851,7 +851,7 @@ function page_notes(array $params): void
             'INSERT INTO private_notes (context_type, context_id, user_id, body, created_at) VALUES (?, ?, ?, ?, NOW())',
             [$type, $contextId, (int) $user['id'], $body]
         );
-        notify($other, 'A note is waiting from ' . display_name_of((int) $user['id']) . '.', '/profile');
+        notify($other, note_about((int) $user['id'], ' left a note.', 'A note was left for you.'), '/profile');
     }
     redirect('/profile');
 }
