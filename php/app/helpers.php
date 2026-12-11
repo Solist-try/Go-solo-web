@@ -473,3 +473,19 @@ function display_name_of(int $userId): string
     $name = trim((string) ($row['display_name'] ?? ''));
     return $name !== '' ? $name : 'A member';
 }
+
+function spoken_name(int $userId): string
+{
+    $row = one('SELECT display_name FROM profiles WHERE user_id = ?', [$userId]);
+    $name = trim((string) preg_replace('/\s+/', ' ', (string) ($row['display_name'] ?? '')));
+    if ($name === '' || $name === 'A member' || $name === 'Someone' || strlen($name) > 80 || str_contains($name, '<')) {
+        return '';
+    }
+    return $name;
+}
+
+function note_about(int $userId, string $withName, string $plain): string
+{
+    $name = spoken_name($userId);
+    return $name === '' ? $plain : $name . $withName;
+}

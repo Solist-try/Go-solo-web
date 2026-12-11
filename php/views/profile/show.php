@@ -262,7 +262,7 @@ $name = $person['display_name'] ?: site_text('garden_member');
           <?php endif; ?>
         <?php endif; ?>
         <?php foreach ($sameNotes[$match['id']] ?? [] as $note): ?>
-          <p><strong><?= e($note['display_name'] ?: site_text('garden_member')) ?></strong> <span class="soft"><?= e(nice_date($note['created_at'])) ?></span><br><?= e($note['body']) ?></p>
+          <p><?php $spoken = spoken_name((int) ($note['user_id'] ?? 0)); ?><?php if ($spoken !== ''): ?><strong><?= e($spoken) ?></strong> <?php endif; ?><span class="soft"><?= e(nice_date($note['created_at'])) ?></span><br><?= e($note['body']) ?></p>
         <?php endforeach; ?>
         <?php if (conversations_ready() && (empty($match['life']) || !empty($match['can_talk']))): ?>
           <?php $talkOffer = talk_offer($currentUser, (int) $match['other_id'], true, '/profile', ['type' => 'introduction', 'kind' => '', 'id' => (int) $match['id'], 'person' => 0], site_text('talk_hello')); include __DIR__ . '/../partials/talk-offer.php'; ?>
@@ -304,7 +304,7 @@ $name = $person['display_name'] ?: site_text('garden_member');
           </form>
         <?php endif; ?>
         <?php foreach ($skillNotes[$link['id']] ?? [] as $note): ?>
-          <p><strong><?= e($note['display_name'] ?: site_text('garden_member')) ?></strong> <span class="soft"><?= e(nice_date($note['created_at'])) ?></span><br><?= e($note['body']) ?></p>
+          <p><?php $spoken = spoken_name((int) ($note['user_id'] ?? 0)); ?><?php if ($spoken !== ''): ?><strong><?= e($spoken) ?></strong> <?php endif; ?><span class="soft"><?= e(nice_date($note['created_at'])) ?></span><br><?= e($note['body']) ?></p>
         <?php endforeach; ?>
         <?php if (conversations_ready() && !empty($link['can_talk'])): ?>
           <?php $talkOffer = talk_offer($currentUser, (int) $link['other_id'], true, '/profile', ['type' => 'skill', 'kind' => 'link', 'id' => (int) $link['id'], 'person' => 0], site_text('path_room_name')); include __DIR__ . '/../partials/talk-offer.php'; ?>
